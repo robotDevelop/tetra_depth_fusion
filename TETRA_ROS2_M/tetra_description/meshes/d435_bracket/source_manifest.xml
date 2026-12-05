@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<mesh_provenance>
+  <source path="/home/robotdevelop/Documents/카카오톡 받은 파일/cambrk_assy_45.STL"
+          sha256="8a81a80c7b9173bce10d792979fcc314d243dede806fdd000cf9acaef8cef2c3" />
+  <component name="bracket" vertices="340" triangles="692" cad_units="mm">
+    <bounds min="1.32939434 0.30541676 1000" max="131.32939148 69.61913 1120" />
+    <note>The separate camera component is excluded; its cosmetic case depth differs from the official D435 model.</note>
+  </component>
+  <output filename="cambrk_45.stl" units="m">
+    <origin description="bracket width centre on the base bolt centreline, at the bottom mounting surface"
+            cad_xyz_mm="66.329393 10.305416 1000" />
+    <conversion>x=(CAD_y-10.305416)/1000; y=-(CAD_x-66.329393)/1000; z=(CAD_z-1000)/1000</conversion>
+    <note>The revised base has one slot and one circular hole. Their shared CAD Y is 10.305416 mm, not the base-plate geometric centre Y=25.305416 mm.</note>
+  </output>
+  <rear_mount_holes spacing_mm="45" diameter_mm="3.4"
+                    midpoint_in_output_m="0.048 0 0.105151" pitch_rad="0.7853981633974483" />
+  <robot_mount confirmed="2026-12-05" front_edge_to_bolts_mm="75" lateral="centred"
+               spacers="none" direction="forward and down 45 degrees">
+    <note>DS4-M top plate in platform_body_lower.stl: front x=168.5 mm, top z=236 mm in base_link. Hence mount xyz=(0.0935,0,0.236) m.</note>
+  </robot_mount>
+  <camera_model package="realsense2_description" macro="sensor_d435"
+                source="urdf/_d435.urdf.xacro" />
+</mesh_provenance>

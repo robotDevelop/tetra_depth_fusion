@@ -1,0 +1,5 @@
+#!/usr/bin/python3
+from tetra_navigation2.experiment_logger import main
+
+if __name__ == '__main__':
+    main()

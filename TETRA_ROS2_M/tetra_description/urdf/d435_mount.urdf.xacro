@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro" />
+
+  <!-- User's cambrk_assy_45.STL, mounted directly on the DS4-M top plate.
+       ROS axes: x forward, y left, z up. All dimensions here are metres.
+       The original STL also contains a camera; only its bracket is used as a mesh.
+       See meshes/d435_bracket/source_manifest.xml for the CAD conversion. -->
+  <xacro:macro name="tetra_d435_mount" params="parent name *origin use_nominal_extrinsics:=false">
+    <joint name="${name}_bracket_mount_joint" type="fixed">
+      <xacro:insert_block name="origin" />
+      <parent link="${parent}" />
+      <child link="${name}_bracket_link" />
+    </joint>
+    <link name="${name}_bracket_link">
+      <visual>
+        <geometry>
+          <mesh filename="package://tetra_description/meshes/d435_bracket/cambrk_45.stl" />
+        </geometry>
+        <material name="Grey" />
+      </visual>
+    </link>
+
+    <!-- Midpoint of the two rear M3 holes (45 mm apart), fitted from the STL.
+         Positive ROS pitch points the camera forward and down by 45 degrees. -->
+    <joint name="${name}_rear_mount_joint" type="fixed">
+      <origin xyz="0.048 0 0.105151" rpy="0 ${pi/4} 0" />
+      <parent link="${name}_bracket_link" />
+      <child link="${name}_rear_mount_frame" />
+    </joint>
+    <link name="${name}_rear_mount_frame" />
+
+    <!-- D435 nominal case depth is 25.05 mm; bottom screw is 14.9 mm behind
+         the front plate and 12.5 mm below the rear-hole centreline.
+         Use the official D435 macro for its depth/left-IR origin, which is
+         17.5 mm left of the case centre and 4.3 mm behind the front plate.
+         Nominal internal TF remains OFF when realsense2_camera is running. -->
+    <xacro:sensor_d435 parent="${name}_rear_mount_frame" name="${name}"
+                       use_nominal_extrinsics="${use_nominal_extrinsics}">
+      <origin xyz="${0.02505 - 0.0149} 0 -0.0125" rpy="0 0 0" />
+    </xacro:sensor_d435>
+  </xacro:macro>
+</robot>

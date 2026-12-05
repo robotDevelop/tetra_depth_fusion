@@ -1,0 +1,108 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+        - /Status1
+      Splitter Ratio: 0.5
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (10 cm)
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 20
+      Alpha: 0.35
+      Color: 160; 160; 164
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/RobotModel
+      Name: TETRA + D435 bracket
+      Enabled: true
+      Alpha: 1
+      Visual Enabled: true
+      Collision Enabled: false
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Axes
+      Name: Base axes
+      Enabled: true
+      Reference Frame: base_link
+      Length: 0.12
+      Radius: 0.003
+    - Class: rviz_default_plugins/Axes
+      Name: Bracket mount axes
+      Enabled: true
+      Reference Frame: camera1_bracket_link
+      Length: 0.05
+      Radius: 0.002
+    - Class: rviz_default_plugins/Axes
+      Name: Depth optical axes (blue Z points forward-down)
+      Enabled: true
+      Reference Frame: camera1_depth_optical_frame
+      Length: 0.12
+      Radius: 0.003
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: base_footprint
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.45
+      Focal Point:
+        X: -0.07
+        Y: 0
+        Z: 0.25
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 0.4
+      Yaw: -0.8
+      Target Frame: <Fixed Frame>
+    Saved:
+      - Class: rviz_default_plugins/Orbit
+        Name: Right side - downward 45 degrees
+        Distance: 1.3
+        Focal Point:
+          X: -0.07
+          Y: 0
+          Z: 0.25
+        Pitch: 0
+        Yaw: -1.57079632679
+        Target Frame: <Fixed Frame>
+      - Class: rviz_default_plugins/Orbit
+        Name: Top - centred bracket
+        Distance: 1.3
+        Focal Point:
+          X: -0.07
+          Y: 0
+          Z: 0.25
+        Pitch: 1.5707
+        Yaw: -1.57079632679
+        Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1400
+  Height: 900
+  X: 40
+  Y: 40
+  Hide Left Dock: false
+  Hide Right Dock: true
